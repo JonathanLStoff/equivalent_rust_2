@@ -1,0 +1,11 @@
+name = "Equivalent Rust 2"
+summary = "EMC transmutation tablets, energy collectors, antimatter relays, condensers, matter tools/armor, and classic rings for Horizon 26.4.1."
+description = """
+# Equivalent Rust 2
+
+EMC transmutation tablets, energy collectors, antimatter relays, condensers, matter tools/armor, and classic rings for Horizon 26.4.1.
+
+Built in Rust for Horizon (26.4.1) with original newly created assets. Inspired by classic **Equivalent Exchange 2** by x3n0ph0b3 and Pahimar.
+"""
+authors = ["Jonathan Stoff (@JonathanLStoff)"]
+license = "MIT"

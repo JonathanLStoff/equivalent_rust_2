@@ -1,0 +1,86 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "ice",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "equivalent_rust_2:item/ring_of_arcana_ice_on"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "equivalent_rust_2:item/ring_of_arcana"
+          }
+        }
+      },
+      {
+        "when": "fire",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "equivalent_rust_2:item/ring_of_arcana_fire_on"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "equivalent_rust_2:item/ring_of_arcana_fire"
+          }
+        }
+      },
+      {
+        "when": "wind",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "equivalent_rust_2:item/ring_of_arcana_wind_on"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "equivalent_rust_2:item/ring_of_arcana_wind"
+          }
+        }
+      },
+      {
+        "when": "earth",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "equivalent_rust_2:item/ring_of_arcana_earth_on"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "equivalent_rust_2:item/ring_of_arcana_earth"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:custom_model_data",
+      "index": 0,
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "equivalent_rust_2:item/ring_of_arcana_ice_on"
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "equivalent_rust_2:item/ring_of_arcana"
+      }
+    }
+  }
+}
