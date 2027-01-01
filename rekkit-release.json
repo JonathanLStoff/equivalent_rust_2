@@ -1,0 +1,17 @@
+{
+  "brand_approved": true,
+  "mod_id": "equivalent_rust_2",
+  "display_name": "Equivalent Rust 2",
+  "original_id": "equivalent_exchange_2",
+  "original_display_name": "Equivalent Exchange 2",
+  "human_approved": true,
+  "human_approved_at": "2026-12-27",
+  "standalone_repo": "https://github.com/JonathanLStoff/equivalent_rust_2",
+  "contributors": [
+    {
+      "name": "Jonathan Stoff",
+      "login": "JonathanLStoff",
+      "id": 94483749
+    }
+  ]
+}

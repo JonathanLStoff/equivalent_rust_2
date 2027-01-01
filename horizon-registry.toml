@@ -5,7 +5,7 @@ description = """
 
 EMC transmutation tablets, energy collectors, antimatter relays, condensers, matter tools/armor, and classic rings for Horizon 26.4.1.
 
-Built in Rust for Horizon (26.4.1) with original newly created assets. Inspired by classic **Equivalent Exchange 2** by x3n0ph0b3 and Pahimar.
+Based on [Equivalent Exchange 2](https://www.minecraftforum.net/topic/1106178) by x3n0ph0b3 and Pahimar. Original by x3n0ph0b3, maintained by Pahimar. The original was read, decompiled, to learn how it behaves. The textures are new pictures.
 """
 authors = ["Jonathan Stoff (@JonathanLStoff)"]
 license = "MIT"
