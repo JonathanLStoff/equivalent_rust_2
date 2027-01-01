@@ -5,7 +5,6 @@ use std::sync::{Mutex, MutexGuard};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Shot {
-
     Water,
 
     Lava,

@@ -871,7 +871,6 @@ fn tagged(game: &Game, pos: [i32; 3], tag: &str) -> bool {
 }
 
 fn block_at(feet: [f64; 3]) -> [i32; 3] {
-
     feet.map(|v| v.floor() as i32)
 }
 

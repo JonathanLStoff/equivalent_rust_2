@@ -41,14 +41,12 @@ const EXPLOSION: &str = "minecraft:explosion";
 
 #[derive(Clone, Copy)]
 pub(super) enum Resist {
-
     Nova,
 
     Combustion,
 }
 
 impl Resist {
-
     fn loss(self, r: Option<f64>, step: f64) -> f64 {
         match (self, r) {
             (_, None) => 0.0,
@@ -69,7 +67,6 @@ impl Resist {
 
 #[derive(Clone, Copy)]
 pub(super) struct Shape {
-
     pub step: f64,
 
     pub spread: f64,
@@ -115,6 +112,8 @@ pub fn register(r: &mut dyn Registrar) {
         let block = r.block_key(kind.block);
         r.block_part(block, Primer);
     }
+    let lit = KINDS.iter().map(|kind| kind.block.to_string());
+    rekkit_hooks::lit::register(r, "equivalent_rust_2:lit", lit);
 }
 
 pub fn tick(host: &mut dyn ServerHost, _event: &mut LevelTickPostEvent) {
@@ -189,7 +188,6 @@ pub fn burn(host: &mut dyn ServerHost, event: &mut EntityTickPreEvent<'_>) {
         return;
     }
     if let Some(mut game) = Game::new(host) {
-
         blast(&mut game, [at[0], at[1] + 0.5, at[2]], kind.size, NOVA);
     }
 }
@@ -234,7 +232,9 @@ fn summon(game: &mut Game, block: &str, at: [f64; 3], motion: [f64; 3], fuse: i1
     nbt.insert("Motion".into(), list(motion));
     nbt.insert("Tags".into(), Tag::List(vec![Tag::String(block.into())]));
     let dimension = game.host.dimension();
-    game.host.summon(dimension, TNT, at, nbt);
+    if let Some(entity) = game.host.summon(dimension, TNT, at, nbt) {
+        rekkit_hooks::lit::tell(game.host, entity, block, 0, fuse.max(0) as u32);
+    }
 }
 
 struct Primer;

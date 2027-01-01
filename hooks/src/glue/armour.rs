@@ -46,7 +46,6 @@ enum Tier {
 }
 
 impl Tier {
-
     fn fall(self) -> f32 {
         match self {
             Self::Dark => 5.0,

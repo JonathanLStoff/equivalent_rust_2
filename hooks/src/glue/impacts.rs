@@ -18,7 +18,6 @@ pub struct Hit {
 }
 
 impl Hit {
-
     fn cell(&self) -> [i32; 3] {
         match self.entity {
             Some(_) => self.at.map(|v| v.floor() as i32),

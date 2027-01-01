@@ -304,7 +304,6 @@ fn grab(
 ) -> Option<(EntityRef, Option<Item>)> {
     let item = game.host.item_entity(entity)?;
     let Some(lying) = item.stack(&*game.host) else {
-
         entity.discard(game.host);
         return None;
     };
@@ -323,7 +322,6 @@ fn take_drops(
     slots: &mut [Option<Item>],
     drops: Vec<Stack>,
 ) -> Option<(EntityRef, Option<Item>)> {
-
     ball(game, &[])?;
     let mut rest = Vec::new();
     for drop in drops {
@@ -882,7 +880,6 @@ struct BagMenu;
 
 #[mod_api::horizon_part]
 impl MenuPart for BagMenu {
-
     fn menu_slot_rules(&self, _: &dyn Host, event: &mut MenuSlotRulesEvent<'_>) {
         if event.container == MenuContainer::Main {
             event.may_place = false;
@@ -890,7 +887,6 @@ impl MenuPart for BagMenu {
     }
 
     fn menu_screen(&self, _: &dyn ClientHost, _: &mut MenuScreenEvent<'_>) -> Option<Screen> {
-
         let places: Vec<[f32; 2]> = (0..SLOTS)
             .map(|i| [12.0 + 18.0 * (i % 13) as f32, 5.0 + 18.0 * (i / 13) as f32])
             .collect();

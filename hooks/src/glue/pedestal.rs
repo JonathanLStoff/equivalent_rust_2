@@ -557,7 +557,6 @@ impl BlockEntityPart for PedestalBlock {
     }
 
     fn screen(&self, _: &dyn Host, _: &mut ScreenEvent<'_>) -> Option<Screen> {
-
         Some(kit::screen([175.0, 135.0], &[[80.0, 20.0]], [8.0, 54.0]))
     }
 

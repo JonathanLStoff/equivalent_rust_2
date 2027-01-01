@@ -5,26 +5,15 @@ use ee2::furnace::Tier as FurnaceTier;
 use ee2::item::Item;
 use ee2::pace::{ENERGY_SIDES, World};
 use ee2::relay::{Relay, Tier as RelayTier};
-use mod_api::{BlockEntityTypeKey, BlockSide, Capability, CapabilityKey, Registrar, ServerHost};
+use mod_api::{BlockEntityTypeKey, BlockSide, Capability, Registrar, ServerHost};
 use rekkit_core::side::Direction;
+use rekkit_hooks::energies::{EMC, EmcNode};
 use rekkit_hooks::game::face;
 use rekkit_hooks::{Game, machine};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
 use super::kit;
-
-#[mod_api::extension]
-pub trait EmcNode: Send + Sync {
-
-    fn receive(&self, host: &mut dyn ServerHost, amount: i32, side: u8, simulate: bool) -> bool;
-
-    fn bonus(&self, host: &mut dyn ServerHost) -> i32;
-
-    fn is_relay(&self, host: &mut dyn ServerHost) -> bool;
-}
-
-pub const EMC: CapabilityKey<dyn EmcNode> = CapabilityKey::extension("equivalent_rust_2:emc");
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Role {

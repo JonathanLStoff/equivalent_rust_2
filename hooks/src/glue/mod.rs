@@ -28,6 +28,7 @@ pub mod stone;
 pub mod tablet;
 pub mod tools;
 pub mod torch;
+pub mod values;
 
 use mod_api::Registrar;
 

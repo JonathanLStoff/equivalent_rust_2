@@ -458,7 +458,6 @@ fn press(game: &mut Game, slot: usize, action: Action) {
         return;
     };
     let Some(mut held) = state_of(game, &stack) else {
-
         if !matches!(action, Action::Extra) {
             return;
         }

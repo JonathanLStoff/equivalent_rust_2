@@ -48,7 +48,6 @@ fn arrows() -> MutexGuard<'static, Vec<Arrow>> {
 pub struct Smite;
 
 impl Tool for Smite {
-
     fn release(&self, game: &mut Game, held: &mut Held) {
         charged::toggle_base(game, held);
     }
@@ -165,7 +164,6 @@ fn advance(game: &mut Game, arrow: &mut Arrow) -> bool {
         return false;
     };
     if let Some(sent) = arrow.sent {
-
         let moved: [f64; 3] = std::array::from_fn(|i| at[i] - arrow.at[i]);
         if !sent.iter().zip(moved).all(|(s, m)| (s - m).abs() < EPS) {
             return false;

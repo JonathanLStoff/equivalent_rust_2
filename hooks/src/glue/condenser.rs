@@ -96,7 +96,6 @@ fn grab(
         return;
     };
     let Some(lying) = item.stack(game.host) else {
-
         entity.discard(game.host);
         return;
     };
@@ -189,7 +188,6 @@ impl BlockEntityPart for CondenserBlock {
     }
 
     fn screen(&self, _: &dyn Host, _: &mut ScreenEvent<'_>) -> Option<Screen> {
-
         let mut places = vec![[12.0, 6.0]];
         for row in 0u8..7 {
             for col in 0u8..13 {

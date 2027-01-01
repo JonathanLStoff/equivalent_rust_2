@@ -54,7 +54,6 @@ struct Saved {
 pub struct Arcana;
 
 impl Tool for Arcana {
-
     fn passive(&self, game: &mut Game, held: &mut Held) {
         let mut saved = load(game, held.slot);
         if saved.init {
@@ -101,7 +100,6 @@ struct ArcanaUse;
 
 #[mod_api::horizon_part]
 impl ItemPart for ArcanaUse {
-
     fn use_on(&self, host: HostSide, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
         let HostSide::Server(host) = host else {
             return None;

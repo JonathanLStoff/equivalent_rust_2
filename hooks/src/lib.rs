@@ -11,6 +11,42 @@ impl mod_api::Hooks for EquivalentExchange {
         glue::register(r);
     }
 
+    fn player_container_open(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut PlayerContainerOpenEvent<'_>,
+    ) {
+        rekkit_hooks::clicks::menu_opened(host, event);
+    }
+
+    fn right_click_item(&self, host: HostSide, event: &mut RightClickItemEvent<'_>) -> Flow {
+        rekkit_hooks::clicks::block_goes_first(host, event)
+    }
+
+    fn tags_updated(&self, host: HostSide, _: &mut TagsUpdatedEvent) {
+        if let HostSide::Server(host) = host {
+            glue::values::learn(&*host);
+        }
+    }
+
+    fn server_started(&self, host: &mut dyn ServerHost, _: &mut ServerStartedEvent) {
+        glue::values::learn(&*host);
+    }
+
+    fn datapack_sync(&self, host: &mut dyn ServerHost, event: &mut DatapackSyncEvent<'_>) {
+        event
+            .recipe_types
+            .extend(host.recipe_types().iter().cloned());
+    }
+
+    fn recipes_received(&self, host: &mut dyn ClientHost, _: &mut RecipesReceivedEvent<'_>) {
+        glue::values::learn(&*host);
+    }
+
+    fn item_tooltip(&self, host: &dyn ClientHost, event: &mut ItemTooltipEvent<'_>) {
+        glue::values::tooltip(host, event);
+    }
+
     fn server_stopped(&self, _: &mut dyn ServerHost, _: &mut ServerStoppedEvent) {
         glue::charged::stopped();
         glue::tablet::stopped();
@@ -144,6 +180,25 @@ impl mod_api::Hooks for EquivalentExchange {
         glue::tools::strike(event);
         glue::armour::hurt(event);
         Flow::Continue
+    }
+
+    fn render_non_living_pre(
+        &self,
+        _: &dyn ClientHost,
+        event: &mut RenderNonLivingPreEvent<'_>,
+    ) -> Flow {
+        match rekkit_hooks::lit::draw(event) {
+            true => Flow::Cancel,
+            false => Flow::Continue,
+        }
+    }
+
+    fn client_player_logging_out(
+        &self,
+        _: &mut dyn ClientHost,
+        _: &mut ClientPlayerLoggingOutEvent,
+    ) {
+        rekkit_hooks::lit::forget();
     }
 
     fn client_tick_post(&self, host: &mut dyn ClientHost, _: &mut ClientTickPostEvent) {

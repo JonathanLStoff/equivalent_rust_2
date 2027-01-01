@@ -53,7 +53,6 @@ pub enum Side {
 }
 
 impl Side {
-
     pub fn from_index(index: u8) -> Option<Side> {
         Some(match index {
             0 => Side::Down,
@@ -158,7 +157,6 @@ pub fn spade_square(charge: i32, face: u8) -> Vec<[i32; 3]> {
 }
 
 pub fn hammer_box(charge: i32, face: u8) -> Vec<[i32; 3]> {
-
     let axis = |minus: u8, plus: u8| -> (i32, i32) {
         if face == plus {
             (-2 * charge, 0)

@@ -94,7 +94,6 @@ pub struct Relay {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Gauges {
-
     pub energy: i32,
 
     pub drain: i32,
@@ -109,7 +108,6 @@ pub struct Gauges {
 }
 
 impl Relay {
-
     fn latent(&self) -> i32 {
         self.scaled_energy / UNIT
     }

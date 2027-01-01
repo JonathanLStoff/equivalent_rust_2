@@ -34,7 +34,6 @@ pub struct Kind {
 }
 
 impl Kind {
-
     fn shift(self) -> u32 {
         match (self.can_activate2, self.can_activate) {
             (true, _) => 2,
@@ -214,7 +213,6 @@ pub struct Slot<'a> {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Take {
-
     Item,
 
     KleinPoints(i32),
@@ -267,7 +265,6 @@ pub fn consume_reagent(slots: &[Slot<'_>]) -> Option<Reagent> {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum HyperFuel {
-
     KleinPoints { slot: usize, points: i32 },
 
     Items { id: &'static str, count: u32 },

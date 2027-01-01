@@ -31,7 +31,6 @@ pub fn block_result(host: &mut dyn ServerHost, event: &mut PrepareBlockCraftEven
     let grid = game.stored(event.pos);
     let star = Star::from_id(kit::seen(&game, result).id());
     if grid.iter().all(Option::is_none) && star.is_some_and(|star| star != Star::Ein) {
-
         *event.result = None;
         return;
     }

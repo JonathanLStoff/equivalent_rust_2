@@ -11,7 +11,6 @@ const INTERDICTION_TORCH: &str = "equivalent_rust_2:interdiction_torch";
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Chest {
-
     #[serde(default)]
     pub repair_timer: i32,
 }

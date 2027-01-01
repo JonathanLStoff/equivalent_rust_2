@@ -31,7 +31,6 @@ pub struct Divining {
 }
 
 impl Tool for Divining {
-
     fn toggle(&self, game: &mut Game, held: &mut Held) {
         let tier = self.tier;
         let Some(mode) = edit_slot(game, held.slot, |rod| {

@@ -11,7 +11,6 @@ const KLEIN_POINTS: i32 = 32;
 const WOOD_BURN: i32 = 300;
 
 pub trait World {
-
     fn smelt(&mut self, input: &Item) -> Option<Item>;
 
     fn burn_time(&mut self, item: &Item) -> i32;
@@ -32,7 +31,6 @@ pub enum Tier {
 }
 
 impl Tier {
-
     pub fn slots(self) -> usize {
         match self {
             Tier::Dark => 19,
@@ -133,7 +131,6 @@ pub fn is_ore(id: &str) -> bool {
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Furnace {
-
     #[serde(default)]
     pub burn_time: i32,
 
@@ -315,13 +312,11 @@ fn drop_to_chest(slots: &mut Slots, index: usize, world: &mut dyn World) {
 }
 
 impl Furnace {
-
     pub fn burning(&self) -> bool {
         self.burn_time > 0
     }
 
     pub fn gauges(&self, tier: Tier) -> (i32, i32) {
-
         let span = if self.current_burn == 0 {
             10
         } else {

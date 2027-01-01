@@ -125,7 +125,6 @@ mod saved {
 pub struct Mercurial;
 
 impl Tool for Mercurial {
-
     fn toggle(&self, game: &mut Game, _held: &mut Held) {
         let Some(player) = owner(game) else {
             return;

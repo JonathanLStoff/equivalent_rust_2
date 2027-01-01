@@ -28,7 +28,6 @@ enum Aim {
 pub struct Destruction;
 
 impl Tool for Destruction {
-
     fn release(&self, game: &mut Game, held: &mut Held) {
         let now = game.game_time();
         let Some(stack) = slot_stack(game, held.slot) else {
@@ -81,7 +80,6 @@ pub(super) struct Use;
 
 #[mod_api::horizon_part]
 impl ItemPart for Use {
-
     fn use_on(&self, host: HostSide, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
         let HostSide::Server(host) = host else {
             return None;

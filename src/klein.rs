@@ -11,7 +11,6 @@ pub enum Star {
 const BAR: i32 = 1001;
 
 impl Star {
-
     pub fn from_id(id: &str) -> Option<Star> {
         Some(match id {
             "equivalent_rust_2:klein_star_ein" => Star::Ein,

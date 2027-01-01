@@ -141,7 +141,6 @@ fn set_total(game: &mut Game, p: PlayerRef, total: i32) {
 pub struct Mind;
 
 impl Mind {
-
     pub fn right_click(&self, game: &mut Game, held: &mut Held) {
         let Some(p) = player(game) else { return };
         let Some(xp) = p.experience(&*game.host) else {

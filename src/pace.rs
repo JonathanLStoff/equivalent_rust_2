@@ -27,7 +27,6 @@ pub fn sides_where(mut keep: impl FnMut(Direction) -> bool) -> i32 {
 }
 
 pub trait World {
-
     fn accepts(&mut self, side: Direction, amount: i32) -> bool;
 
     fn send(&mut self, side: Direction, amount: i32) -> bool;

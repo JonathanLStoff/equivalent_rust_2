@@ -21,7 +21,6 @@ pub const GRAB_MAX: f64 = 1.25;
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Condenser {
-
     #[serde(default)]
     pub scaled_energy: i64,
 }
@@ -31,7 +30,6 @@ pub fn is_ring(id: &str) -> bool {
 }
 
 pub fn pull(from: [f64; 3], to: [f64; 3]) -> [f64; 3] {
-
     let speed = f64::from(0.02_f32);
     let d = [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
     let dist_sq: f64 = d.iter().map(|v| v * v).sum();
@@ -88,7 +86,6 @@ pub fn valid_material(item: &Item, valid: &dyn Fn(&Item) -> bool) -> bool {
 }
 
 impl Condenser {
-
     pub fn latent(&self) -> i64 {
         self.scaled_energy / UNIT
     }

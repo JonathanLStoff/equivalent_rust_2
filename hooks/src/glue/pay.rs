@@ -5,7 +5,6 @@ const SLOTS: usize = 36;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Coin {
-
     Klein(i32),
 
     Items(&'static str, u32),

@@ -1,7 +1,7 @@
 use ee2::item::Item;
 use ee2::tablet::{self, FIRST_RESULT, RESULT_COUNT, TARGET, Tablet};
 use mod_api::*;
-use rekkit_hooks::page::{LABEL, Page};
+use rekkit_hooks::page::Page;
 use rekkit_hooks::{Game, bridge, machine};
 use std::collections::HashMap;
 use std::sync::{Mutex, PoisonError};
@@ -29,7 +29,6 @@ const CONSUME: usize = 9;
 
 #[derive(Default)]
 struct Change {
-
     places: Vec<(ItemPlace, Option<ItemStack>, Option<ItemStack>)>,
 
     must: Vec<ItemStack>,
@@ -63,7 +62,6 @@ struct TabletItem;
 
 #[mod_api::horizon_part]
 impl ItemPart for TabletItem {
-
     fn use_on(&self, host: HostSide, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
         let HostSide::Server(host) = host else {
             return Some(InteractionResult::Success);
@@ -310,7 +308,6 @@ fn load(host: &dyn ServerHost, player: PlayerRef) -> Option<Tablet> {
     let data = player.persistent_data(host)?;
     let own = match data.get(&KEPT.into()) {
         Some(Tag::Compound(kept)) => match kept.get(&MOD.into()) {
-
             Some(Tag::Compound(own)) => Some(machine::load::<Tablet>(own)?),
             _ => None,
         },
@@ -595,11 +592,12 @@ fn inventory_slot(index: usize) -> Option<i32> {
     }
 }
 
+const PALE: u32 = 0xE8_E8E8;
+
 struct TabletMenu;
 
 #[mod_api::horizon_part]
 impl MenuPart for TabletMenu {
-
     fn menu_slot_rules(&self, _: &dyn Host, event: &mut MenuSlotRulesEvent<'_>) {
         if event.container == MenuContainer::Main {
             event.may_place = false;
@@ -618,21 +616,21 @@ impl MenuPart for TabletMenu {
     fn menu_screen_draw(&self, host: &dyn ClientHost, event: &mut MenuScreenDrawEvent<'_>) {
         let texture = "equivalent_rust_2:gui/transmute";
         let mut page = Page::new(event.draw, event.origin, texture, SIZE);
-        page.text(TITLE, [28.0, 6.0], LABEL);
+        page.text(TITLE, [28.0, 6.0], PALE);
         let menu = host.screen_menu();
         let Some(stack) = menu.and_then(|menu| menu.slot(host, NUMBERS)).flatten() else {
             return;
         };
         let shown = bridge::custom_data(&stack);
         let text = |key: &str| shown.get(key).map_or("", String::as_str);
-        page.text(text("lock"), [110.0, 6.0], LABEL);
-        page.text(&format!("EMC: {}", text("energy")), [6.0, 106.0], LABEL);
+        page.text(text("lock"), [110.0, 6.0], PALE);
+        page.text(&format!("EMC: {}", text("energy")), [6.0, 106.0], PALE);
 
         if text("learned") == "true" {
             for (letter, y) in ["L", "e", "a", "r", "n", "e", "d"].iter().zip(0u8..) {
-                page.text(letter, [99.0, 36.0 + 8.0 * f32::from(y)], LABEL);
+                page.text(letter, [99.0, 36.0 + 8.0 * f32::from(y)], PALE);
             }
-            page.text("!", [107.0, 92.0], LABEL);
+            page.text("!", [107.0, 92.0], PALE);
         }
     }
 }

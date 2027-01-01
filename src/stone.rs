@@ -282,8 +282,9 @@ const OCELOT: &str = "minecraft:ocelot";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Outcome {
-
-    IronGolem { glowstone: u32 },
+    IronGolem {
+        glowstone: u32,
+    },
 
     Mob {
         mob: &'static str,

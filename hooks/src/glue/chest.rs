@@ -66,7 +66,6 @@ impl BlockEntityPart for ChestBlock {
     }
 
     fn screen(&self, _: &dyn Host, _: &mut ScreenEvent<'_>) -> Option<Screen> {
-
         let mut places = Vec::with_capacity(SHOWN);
         for row in 0u8..8 {
             for col in 0u8..13 {

@@ -97,7 +97,6 @@ pub struct Collector {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Gauges {
-
     pub sun: i32,
 
     pub fuel: i32,
@@ -112,7 +111,6 @@ pub struct Gauges {
 }
 
 impl Collector {
-
     pub fn tick(
         &mut self,
         tier: Tier,

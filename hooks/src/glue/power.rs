@@ -1,4 +1,4 @@
-use std::sync::OnceLock;
+use std::sync::RwLock;
 
 use ee2::collector::{Collector, Tier as CollectorTier};
 use ee2::emc;
@@ -47,14 +47,14 @@ const KLEIN_IDS: [&str; 6] = [
     "equivalent_rust_2:klein_star_omega",
 ];
 
-static KNOWN: OnceLock<Vec<(ItemKey, &'static str)>> = OnceLock::new();
+static KNOWN: RwLock<Vec<(ItemKey, &'static str)>> = RwLock::new(Vec::new());
 
 pub fn register(r: &mut dyn Registrar) {
     let known: Vec<_> = emc::ids()
         .chain(KLEIN_IDS)
         .map(|id| (r.item_key(id), id))
         .collect();
-    let _ = KNOWN.set(known);
+    *KNOWN.write().unwrap_or_else(|e| e.into_inner()) = known;
     for (name, model) in DEVICES {
         let entity = r.block_entity_type(name).blocks(&[name]).build();
         if let Err(error) = r.block_entity_part(&entity, Device(model)) {
@@ -64,6 +64,14 @@ pub fn register(r: &mut dyn Registrar) {
         let block = r.block_key(&format!("equivalent_rust_2:{name}"));
         r.block_container(&block, hopper(model, name));
     }
+}
+
+pub(super) fn learn(host: &dyn Host) {
+    let known = emc::ids()
+        .chain(KLEIN_IDS)
+        .filter_map(|id| Some((super::values::item_key(host, id)?, id)))
+        .collect();
+    *KNOWN.write().unwrap_or_else(|e| e.into_inner()) = known;
 }
 
 fn hopper(model: Model, name: &str) -> ModContainer {
@@ -92,8 +100,10 @@ fn hopper(model: Model, name: &str) -> ModContainer {
 
 fn admits(model: Model, slot: usize, key: ItemKey) -> bool {
     let Some(id) = KNOWN
-        .get()
-        .and_then(|known| known.iter().find(|(known, _)| *known == key))
+        .read()
+        .unwrap_or_else(|e| e.into_inner())
+        .iter()
+        .find(|(known, _)| *known == key)
         .map(|(_, id)| *id)
     else {
         return false;
@@ -121,7 +131,6 @@ struct Device(Model);
 
 #[mod_api::horizon_part]
 impl BlockPart for Device {
-
     fn state_for_placement(
         &self,
         level: &dyn LevelHost,
@@ -260,7 +269,6 @@ fn finish<S: Absorb + Serialize + DeserializeOwned + Default>(
     state: &mut S,
     before: &S,
 ) {
-
     if let Some(live) = net::read::<S>(game, pos) {
         state.absorb(before, &live);
     }
