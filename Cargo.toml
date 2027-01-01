@@ -1,6 +1,6 @@
 [package]
 name = "equivalent_rust_2"
-version = "0.1.3"
+version = "0.1.4"
 edition = "2021"
 authors = ["Jonathan Stoff (@JonathanLStoff)"]
 repository = "https://github.com/JonathanLStoff/equivalent_rust_2"
