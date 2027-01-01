@@ -147,9 +147,9 @@ fn level_of(game: &Game, pos: [i32; 3]) -> u8 {
 
 fn mode_line(mode: Mode) -> &'static str {
     match mode {
-        Mode::Cube => "Philosopher Stone transmuting in a cube.",
-        Mode::Line => "Philosopher Stone transmuting in a line.",
-        Mode::Panel => "Philosopher Stone transmuting in a panel.",
+        Mode::Cube => "Transmute shape: cube",
+        Mode::Line => "Transmute shape: line",
+        Mode::Panel => "Transmute shape: flat square",
     }
 }
 

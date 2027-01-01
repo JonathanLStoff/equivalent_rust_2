@@ -43,9 +43,9 @@ impl Tool for Divining {
             return;
         };
         let line = match mode {
-            0 => "Divining rod short range (3x3x3)",
-            1 => "Divining rod mid range (16x3x3)",
-            _ => "Divining rod long range (64x3x3)",
+            0 => "Scan depth: 3 blocks (3x3 wide)",
+            1 => "Scan depth: 16 blocks (3x3 wide)",
+            _ => "Scan depth: 64 blocks (3x3 wide)",
         };
         game.native_chat(line);
     }
@@ -197,14 +197,14 @@ fn divine(game: &mut Game, at: [i32; 3], side: i32, mult: i32, tier: u8) -> Vec<
         }
     }
     let average = (f64::from(total) / f64::from(count)).floor();
-    let mut lines = vec![format!("Divining suggests a value around... {average:?}")];
+    let mut lines = vec![format!("Average EMC per block here: {average:?}")];
     if tier == 2 {
         lines.push(format!(
-            " Best found: {} Second: {} Third: {}",
+            "Top three blocks: {}, {} and {} EMC",
             ranks.highest, ranks.second, ranks.third
         ));
     } else if tier == 1 {
-        lines.push(format!(" Best found: {}", ranks.highest));
+        lines.push(format!("Top block: {} EMC", ranks.highest));
     }
     lines
 }

@@ -36,7 +36,7 @@ const RIPE: i32 = 7;
 
 const BONE_MEAL_COST: u32 = 4;
 
-const OUT_OF_REAGENTS: &str = "You don't have the reagents!";
+const OUT_OF_REAGENTS: &str = "Not enough bone meal for this";
 
 pub const REACH: i32 = 5;
 

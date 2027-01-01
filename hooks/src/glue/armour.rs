@@ -161,18 +161,18 @@ pub fn press(game: &mut Game, action: Action) {
             mode.offensive = !mode.offensive;
             mode.cooldown = COOLDOWN;
             game.native_chat(if mode.offensive {
-                "RM Infernal Offensive Mode Active."
+                "Red Matter armor: attack powers on"
             } else {
-                "RM Infernal Offensive Mode Disabled."
+                "Red Matter armor: attack powers off"
             });
         }
         Action::Toggle if ready && wears(&worn, &[FEET], Tier::Plus) => {
             mode.movement = !mode.movement;
             mode.cooldown = COOLDOWN;
             game.native_chat(if mode.movement {
-                "RM Infernal Movement Enhancement Active."
+                "Red Matter armor: speed boost on"
             } else {
-                "RM Infernal Movement Enhancement Disabled."
+                "Red Matter armor: speed boost off"
             });
         }
         Action::Extra if mode.offensive && wears(&worn, &[CHEST], Tier::Plus) => {

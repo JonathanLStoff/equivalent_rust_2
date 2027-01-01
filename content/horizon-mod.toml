@@ -3,7 +3,7 @@
 
 id = "equivalent_rust_2"
 name = "Equivalent Rust 2"
-version = "0.1.2"
+version = "0.1.3"
 description = "Equivalent Rust 2's EMC, transmutation, collectors, relays, condenser, dark and red matter gear, rings and stones."
 authors = ["Jonathan Stoff (@JonathanLStoff)"]
 api = "0.2"

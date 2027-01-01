@@ -101,26 +101,26 @@ pub fn next_tool_mode(mode: u8) -> u8 {
 
 pub fn tool_mode_line(mode: u8) -> &'static str {
     match mode {
-        1 => "Tool 3x tall-shot mode active.",
-        2 => "Tool 3x wide-shot mode active.",
-        3 => "Tool 3x long-shot mode active.",
-        _ => "Tool 1x standard mode active.",
+        1 => "Breaks three blocks, one above another",
+        2 => "Breaks three blocks side by side",
+        3 => "Breaks three blocks, straight ahead",
+        _ => "Breaks one block",
     }
 }
 
 pub fn hammer_mode_line(on: bool) -> &'static str {
     if on {
-        "Tool Mega-Impact mode."
+        "Hammer: wide smash on"
     } else {
-        "Tool Normal-Impact mode."
+        "Hammer: wide smash off"
     }
 }
 
 pub fn sword_mode_line(all: bool) -> &'static str {
     if all {
-        "Sword Slay-All mode."
+        "Sweep hits every creature nearby"
     } else {
-        "Sword Slay-Aggro mode."
+        "Sweep hits hostile creatures only"
     }
 }
 

@@ -668,7 +668,7 @@ fn click_block(game: &mut Game, held: &mut Held, job: Job, pos: [i32; 3], face: 
     let fuel = &mut held.state.fuel_remaining;
     let acted = guarded(|| match job {
         Job::Pickaxe if c >= 1 && game.native_block(pos) == BEDROCK => {
-            game.native_chat("Nice try. You can't break bedrock.");
+            game.native_chat("Bedrock is too hard for this tool");
             false
         }
         Job::Pickaxe if c >= 1 && tagged(game, pos, "c:ores") => {

@@ -469,7 +469,7 @@ fn press(game: &mut Game, slot: usize, action: Action) {
             }
         } else if item.star().is_some() {
             game.native_chat(&format!(
-                "This Klein Star currently holds {} EMC.",
+                "Stored in this star: {} EMC",
                 item.points
             ));
         }
